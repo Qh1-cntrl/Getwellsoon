@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Poppins:wght@300;400&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #1b1f3b, #0b0e1a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+/* BIG FLOWERS IN BACKGROUND */
+.big-flowers span {
+  position: absolute;
+  font-size: 90px;
+  opacity: 0.07;
+  animation: floatUp linear infinite;
+  filter: blur(1px);
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(110vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-30vh) rotate(360deg);
+  }
+}
+
+/* CARD */
+.card {
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 22px;
+  padding: 32px;
+  text-align: center;
+  animation: fadeIn 2s ease;
+  z-index: 2;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin-bottom: 14px;
+}
+
+p {
+  font-size: 15.5px;
+  line-height: 1.9;
+  opacity: 0.92;
+}
+
+.center-flower {
+  font-size: 36px;
+  margin: 18px 0;
+  animation: breathe 1.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.footer {
+  margin-top: 22px;
+  font-size: 13px;
+  opacity: 0.75;
+}
+</style>
+</head>
+
+<body>
+
+<div class="big-flowers"></div>
+
+<div class="card">
+  <h1>Get Well Soon</h1>
+
+  <div class="center-flower">🌷</div>
+
+  <p>
+    I know I am not there with you right now,
+    and I wish I could be.<br><br>
+
+    So this is me checking in on you,
+    hoping you are resting,
+    taking care of yourself,
+    and feeling a little better today.
+  </p>
+
+  <p>
+    Take your time.<br>
+    Heal gently.<br>
+    I am thinking of you.
+  </p>
+
+  <div class="footer">
+    someone who truly cares
+  </div>
+</div>
+
+<script>
+const container = document.querySelector('.big-flowers');
+const flowers = ['🌸', '🌷', '🌼', '🌺', '💐'];
+
+for (let i = 0; i < 14; i++) {
+  const flower = document.createElement('span');
+  flower.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+  flower.style.left = Math.random() * 100 + '%';
+  flower.style.animationDuration = 28 + Math.random() * 20 + 's';
+  flower.style.animationDelay = Math.random() * 12 + 's';
+  container.appendChild(flower);
+}
+</script>
+
+</body>
+</html>
